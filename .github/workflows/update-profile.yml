@@ -7,8 +7,7 @@ on:
     branches: [main]
     paths:
       - update_profile.py
-      - ascii_dark.txt
-      - ascii_light.txt
+      - ascii.txt
       - .github/workflows/update-profile.yml
 permissions:
   contents: write

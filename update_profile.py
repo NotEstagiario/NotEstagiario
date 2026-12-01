@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 USER = "NotEstagiario"
 TOKEN = os.environ.get("ACCESS_TOKEN")
-INFO = [["OS","Windows, Linux, macOS"],["Role","Software Developer | Game Developer"],["Host","Eteryun Studios"],["Focus","Game Development, Systems, Backend"],["IDE","VS Code, IntelliJ IDEA"],["."],["Languages.Programming","C#, C++, Java, Python, AS3"],["Languages.Database","MySQL, MariaDB, PostgreSQL"],["Languages.Real","Portuguese, English B2"],["."],["Projects.Main","Eteryun: Dawnbreath"],["Projects.Game","Kyōran: Shadow Rising"],[],["section","Contact"],["Email","william@eteryun.com.br"],["Discord","NotFrozty"],["Instagram","@iamwillofficial"],["X","@iamwill_of"],[],["section","GitHub Stats"]]
+INFO = [["OS","Windows, Linux, macOS"],["Role","Software Developer | Game Developer"],["Host","Eteryun Studios"],["Focus","Game Development, Systems, Backend"],["IDE","VS Code, IntelliJ IDEA"],["."],["Languages.Programming","C#, C++, Java, Python, AS3"],["Languages.Database","MySQL, MariaDB, PostgreSQL"],["Languages.Real","Portuguese, English B2"],["."],["Projects.Main","Eteryun: Dawnbreath"],["Projects.Game","Kyōran: Shadow Rising"],[],["section","Contact"],["Email","william@eteryun.com.br"],["GitHub","NotEstagiario"],["Discord","NotFrozty"],["Instagram","@iamwillofficial"],["X","@iamwill_of"],[],["section","GitHub Stats"]]
 THEMES = {"dark":["#161b22","#c9d1d9","#ffa657","#a5d6ff","#3fb950","#f85149","#616e7f"],"light":["#f6f8fa","#24292f","#953800","#0a3069","#1a7f37","#cf222e","#c2cfde"]}
 
 def request(path, body=None):
@@ -97,7 +97,7 @@ def rule(t):
     return [seg(t+" -"),seg("—"*max(1,60-len(t)-5)+"-—-")]
 
 def rows(s):
-    out = [rule("william@alexandre")]
+    out = [rule("william@eteryun")]
     for r in INFO:
         if not r:
             out.append([])
@@ -118,24 +118,37 @@ def rows(s):
 
 def render(art, colors, s):
     bg,fg,k,v,a,d,c=colors
+    info_rows = rows(s)
+    height = max(530, 30 + (len(info_rows)-1)*20 + 20)
     out=['<?xml version="1.0" encoding="UTF-8"?>',
-         '<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1000px" height="532px" font-size="16px">',
-         "<style>",
-         "@font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback'; font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }",
-         f".key {{fill: {k};}}",f".value {{fill: {v};}}",f".addColor {{fill: {a};}}",f".delColor {{fill: {d};}}",f".cc {{fill: {c};}}","text, tspan {white-space: pre;}","</style>",
-         f'<rect width="1000px" height="532px" fill="{bg}" rx="15"/>',
-         f'<text x="12" y="24" fill="{fg}" class="ascii" font-size="10px" font-weight="bold" xml:space="preserve">']
+         f'<svg xmlns="http://www.w3.org/2000/svg" font-family="monospace" width="985px" height="{height}px" viewBox="0 0 985 {height}" font-size="16px">',
+         "<style>",f".key {{fill: {k};}}",f".value {{fill: {v};}}",
+         f".addColor {{fill: {a};}}",f".delColor {{fill: {d};}}",
+         f".cc {{fill: {c};}}","text, tspan {white-space: pre;}","</style>",
+         f'<rect width="985px" height="{height}px" fill="{bg}" rx="15"/>',
+         f'<text x="15" y="30" fill="{fg}" class="ascii" xml:space="preserve">']
+    def positions(x, offset, length, step):
+        return " ".join(f"{x+(offset+i)*step:.1f}" for i in range(length))
     for i,line in enumerate(art.splitlines()):
-        out.append(f'<tspan x="12" y="{24+i*12}">{html.escape(line,quote=False)}</tspan>')
-    out.extend(["</text>",f'<text x="405" y="30" fill="{fg}" xml:space="preserve">'])
-    for i,row in enumerate(rows(s)):
+        xs=positions(15,0,len(line),9.6)
+        out.append(f'<tspan x="{xs}" y="{30+i*20}">{html.escape(line,quote=False)}</tspan>')
+    out.extend(["</text>",f'<text x="390" y="30" fill="{fg}" xml:space="preserve">'])
+    for i,row in enumerate(info_rows):
+        total=sum(len(t) for t,_ in row)
+        if not total:
+            continue
+        step=min(9.6,576/total)
         parts=[]
-        for j,(t,cls) in enumerate(row):
-            pos=f' x="405" y="{30+i*20}"' if j==0 else ""
+        offset=0
+        for t,cls in row:
+            if not t:
+                continue
+            xs=positions(390,offset,len(t),step)
+            y=f' y="{30+i*20}"' if offset==0 else ""
             attr=f' class="{cls}"' if cls else ""
-            parts.append(f'<tspan{pos}{attr}>{html.escape(t,quote=False)}</tspan>')
-        if parts:
-            out.append("".join(parts))
+            parts.append(f'<tspan x="{xs}"{y}{attr}>{html.escape(t,quote=False)}</tspan>')
+            offset+=len(t)
+        out.append("".join(parts))
     out.extend(["</text>","</svg>"])
     return "\n".join(out)+"\n"
 
@@ -154,7 +167,7 @@ def main():
     s = new
     cache.write_text(json.dumps(s,indent=2)+"\n",encoding="utf-8")
     for theme,colors in THEMES.items():
-        art=(ROOT/f"ascii_{theme}.txt").read_text(encoding="utf-8")
+        art=(ROOT/"ascii.txt").read_text(encoding="utf-8")
         (ROOT/f"{theme}_mode.svg").write_text(render(art,colors,s),encoding="utf-8")
 if __name__=="__main__":
     main()
