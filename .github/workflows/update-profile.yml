@@ -23,7 +23,7 @@ jobs:
       - name: Generate SVGs
         run: python update_profile.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

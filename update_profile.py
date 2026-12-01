@@ -1,10 +1,10 @@
-"""Update the profile card using public GitHub statistics only."""
+"""Update the profile card using aggregate statistics from authorized public and private repositories."""
 import html, json, os, time, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 USER = "NotEstagiario"
-TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN")
+TOKEN = os.environ.get("ACCESS_TOKEN")
 INFO = [["OS","Windows, Linux, macOS"],["Role","Software Developer | Game Developer"],["Host","Eteryun Studios"],["Focus","Game Development, Systems, Backend"],["IDE","VS Code, IntelliJ IDEA"],["."],["Languages.Programming","C#, C++, Java, Python, AS3"],["Languages.Database","MySQL, MariaDB, PostgreSQL"],["Languages.Real","Portuguese, English B2"],["."],["Projects.Main","Eteryun: Dawnbreath"],["Projects.Game","Kyōran: Shadow Rising"],[],["section","Contact"],["Email","william@eteryun.com.br"],["Discord","NotFrozty"],["Instagram","@iamwillofficial"],["X","@iamwill_of"],[],["section","GitHub Stats"]]
 THEMES = {"dark":["#161b22","#c9d1d9","#ffa657","#a5d6ff","#3fb950","#f85149","#616e7f"],"light":["#f6f8fa","#24292f","#953800","#0a3069","#1a7f37","#cf222e","#c2cfde"]}
 
@@ -17,49 +17,69 @@ def request(path, body=None):
     with urllib.request.urlopen(req, timeout=60) as res:
         return res.status, json.loads(res.read() or b"null")
 
+def graphql(query, variables):
+    _, result = request("graphql", {"query": query, "variables": variables})
+    if result.get("errors") or not result.get("data"):
+        raise RuntimeError("GraphQL query failed; existing totals preserved")
+    return result["data"]
+
 def fetch_stats():
-    _, user = request("users/" + USER)
+    # The default Actions token cannot read the other private repositories.
+    _, viewer = request("user")
+    if viewer["login"].lower() != USER.lower():
+        raise RuntimeError("ACCESS_TOKEN must belong to the profile owner")
     repos, page = [], 1
     while True:
-        _, batch = request(f"users/{USER}/repos?type=owner&per_page=100&page={page}")
-        repos.extend(r for r in batch if not r["private"])
+        _, batch = request(f"user/repos?affiliation=owner&visibility=all&per_page=100&page={page}")
+        repos.extend(r for r in batch if r["owner"]["login"].lower() == USER.lower())
         if len(batch) < 100:
             break
         page += 1
-    s = dict(repos=len(repos), stars=sum(r["stargazers_count"] for r in repos),
-             followers=user["followers"], contributed=None, commits=None, loc=None, add=None, dele=None)
-    if TOKEN:
-        try:
-            q = "query($login:String!){user(login:$login){repositoriesContributedTo(includeUserRepositories:false,privacy:PUBLIC){totalCount}}}"
-            _, result = request("graphql", {"query": q, "variables": {"login": USER}})
-            s["contributed"] = result["data"]["user"]["repositoriesContributedTo"]["totalCount"]
-        except Exception as e:
-            print("Contribution count unavailable:", type(e).__name__)
-    totals = [0, 0, 0]
-    complete = True
-    for r in repos:
-        try:
-            for attempt in range(8):
-                status, data = request("repos/" + r["full_name"] + "/stats/contributors")
-                if status != 202:
-                    break
-                time.sleep(4)
-            if status == 204:
-                continue
-            if status != 200 or not isinstance(data, list):
-                complete = False
-                continue
-            for c in data:
-                if (c.get("author") or {}).get("login", "").lower() == USER.lower():
-                    totals[0] += c["total"]
-                    totals[1] += sum(w["a"] for w in c["weeks"])
-                    totals[2] += sum(w["d"] for w in c["weeks"])
-        except Exception as e:
-            complete = False
-            print("Contributor statistics unavailable:", type(e).__name__)
-    if complete:
-        s.update(commits=totals[0], add=totals[1], dele=totals[2], loc=totals[1]-totals[2])
-    return s
+    if len(repos) < 4:
+        raise RuntimeError("ACCESS_TOKEN does not cover all four known repositories")
+    ident = graphql("query { viewer { id } }", {})["viewer"]["id"]
+    contrib = graphql(
+        """query($login:String!){user(login:$login){
+          repositoriesContributedTo(first:1,includeUserRepositories:false,
+          contributionTypes:[COMMIT]){totalCount}
+        }}""", {"login": USER})["user"]["repositoriesContributedTo"]["totalCount"]
+    query = """query($owner:String!,$name:String!,$id:ID!,$cursor:String){
+      repository(owner:$owner,name:$name){
+        defaultBranchRef { target { ... on Commit {
+          history(first:100,after:$cursor,author:{id:$id}){
+            nodes { oid additions deletions }
+            pageInfo { hasNextPage endCursor }
+          }
+        } } }
+      }
+    }"""
+    seen, additions, deletions = set(), 0, 0
+    for repo in repos:
+        cursor = None
+        while True:
+            data = graphql(query, {"owner": repo["owner"]["login"],
+                "name": repo["name"], "id": ident, "cursor": cursor})
+            node = data["repository"]
+            if node is None:
+                raise RuntimeError("Repository unavailable; existing totals preserved")
+            ref = node["defaultBranchRef"]
+            if ref is None:  # Empty repository.
+                break
+            history = ref["target"]["history"]
+            for commit in history["nodes"]:
+                if commit["oid"] not in seen:
+                    seen.add(commit["oid"])
+                    additions += commit["additions"]
+                    deletions += commit["deletions"]
+            page_info = history["pageInfo"]
+            if not page_info["hasNextPage"]:
+                break
+            cursor = page_info["endCursor"]
+    _, user = request("users/" + USER)
+    return dict(repos=len(repos), stars=sum(r["stargazers_count"] for r in repos),
+                followers=user["followers"], contributed=contrib,
+                commits=len(seen), add=additions, dele=deletions,
+                loc=additions-deletions)
 
 def fmt(n):
     return "—" if n is None else f"{n:,}"
@@ -122,12 +142,17 @@ def render(art, colors, s):
 def main():
     cache=ROOT/"stats.json"
     s=json.loads(cache.read_text()) if cache.exists() else {}
+    if not TOKEN:
+        print("ACCESS_TOKEN is not configured; keeping existing profile totals.")
+        return
     try:
-        new=fetch_stats()
-        s.update({k:v for k,v in new.items() if v is not None})
-        cache.write_text(json.dumps(s,indent=2)+"\n",encoding="utf-8")
+        new = fetch_stats()
+        if new["repos"] < s.get("repos", 0):
+            raise RuntimeError("Repository access decreased; existing totals preserved")
     except Exception as e:
-        print("Stats unavailable; retaining public aggregate cache:",type(e).__name__)
+        raise SystemExit("Full statistics refresh failed; existing totals preserved (" + type(e).__name__ + ")")
+    s = new
+    cache.write_text(json.dumps(s,indent=2)+"\n",encoding="utf-8")
     for theme,colors in THEMES.items():
         art=(ROOT/f"ascii_{theme}.txt").read_text(encoding="utf-8")
         (ROOT/f"{theme}_mode.svg").write_text(render(art,colors,s),encoding="utf-8")
