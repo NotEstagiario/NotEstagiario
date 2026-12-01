@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="1000px" height="532px" font-size="16px">
+<style>
+@font-face { src: local('Consolas'), local('Consolas Bold'); font-family: 'ConsolasFallback'; font-display: swap; -webkit-size-adjust: 109%; size-adjust: 109%; }
+.key {fill: #953800;}
+.value {fill: #0a3069;}
+.addColor {fill: #1a7f37;}
+.delColor {fill: #cf222e;}
+.cc {fill: #c2cfde;}
+text, tspan {white-space: pre;}
+</style>
+<rect width="1000px" height="532px" fill="#f6f8fa" rx="15"/>
+<text x="12" y="24" fill="#24292f" class="ascii" font-size="10px" font-weight="bold" xml:space="preserve">
+<tspan x="12" y="24">        w####$$&amp;%1##%#H###H#HHHHHHHHHHHH#Hw</tspan>
+<tspan x="12" y="36">        ##Hw&amp;%#%m$  m&amp;H##HHHHHHH&amp;HHH&amp;H&amp;&amp;H#H&amp;w</tspan>
+<tspan x="12" y="48">       H##N%#%$#mw%1i|#HHHHHHH&amp;HH&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;#&amp;&amp;$</tspan>
+<tspan x="12" y="60">      H###N$Hwww1llli1mHHHHH&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;HH&amp;Hm</tspan>
+<tspan x="12" y="72">     m#####&amp;%11j1%wHHH#HH&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;H#&amp;&amp;H1</tspan>
+<tspan x="12" y="84">     #######1wm#####HHH&amp;&amp;&amp;&amp;&amp;mm&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;HHH&amp;Hm</tspan>
+<tspan x="12" y="96">     #############HHH&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;HHHH&amp;HHHH&amp;HH##H##%</tspan>
+<tspan x="12" y="108">     ##########H#H&amp;mmmm$$wwww$$$$$$$$$&amp;&amp;##########</tspan>
+<tspan x="12" y="120">     H######&amp;&amp;&amp;mmmmm$mm$$$$$w$$$$$$$w$$$$$m&amp;H#####%</tspan>
+<tspan x="12" y="132">     %##HH##NNNN##HHHH&amp;mm&amp;H###H&amp;m$$$$$$m$mmm&amp;&amp;&amp;mm##</tspan>
+<tspan x="12" y="144">     1H#####N##&amp;m$wwwwwwwmH####HH##HH&amp;&amp;&amp;mmm&amp;&amp;H&amp;%11%</tspan>
+<tspan x="12" y="156">   t&amp;###NNNN#H&amp;&amp;m$%%%%%wwww$$$ww$$$$$$$$$mmm$w111%%,</tspan>
+<tspan x="12" y="168">  m###NNNNN#####H$%%%wwwwhw$$m&amp;H#######&amp;$w%111l%1ii|%w/</tspan>
+<tspan x="12" y="180">l###NNNNNN####m$$$$ww$m$$$m&amp;m&amp;H#H&amp;$ww$$m$%1ti|/l%ii11ww</tspan>
+<tspan x="12" y="192">###NNNNNNN#H$w$m&amp;H###&amp;$$$$$$$$m&amp;m$$$$$w%illil!/l1%%1i1w</tspan>
+<tspan x="12" y="204">##NNNNNNNN#w$m#####H#$www$$$w%%%%www%1l//|||!!/t1$i%w1w</tspan>
+<tspan x="12" y="216">#NNNNNNNNN#1wHH$kw$H&amp;w%111%w$$w%%%%1l////||*!*|x%&amp;1|1i%</tspan>
+<tspan x="12" y="228">NNNNNNNNH%|/i$&amp;&amp;&amp;&amp;&amp;mk1l|/li11x1w%1ji/***/|/!*|j1$H1ii%i</tspan>
+<tspan x="12" y="240">#NNNN#$1i    %$$$$$$1%1il1w$$%1%1ill|//*/|!!l1%$m#$%%1|</tspan>
+<tspan x="12" y="252">              $$$www$$m%1%w$%w%%%11%1xl/*!!|1$w$&amp;H1/;;</tspan>
+<tspan x="12" y="264">              %www$$&amp;%*!;!|w%1ixx1%w$$wl!!|x1w$$mH%</tspan>
+<tspan x="12" y="276">              1%w$$%t|*!!^::!i%www$$$%%1/*/i1%ww&amp;#$|**</tspan>
+<tspan x="12" y="288">               %%%l/|t%1|**^:^;twww%xix%l|lx1%w&amp;#$%%1t/*!/</tspan>
+<tspan x="12" y="300">               %1l||1$#NH%i*;^^^^!!/tilixxxx1w&amp;#&amp;%11i11%1|;!^^</tspan>
+<tspan x="12" y="312">               %1x1&amp;&amp;H####$i;^^^::;^/lx1%%1%%$H$%11%1/1wm$%1*^:,</tspan>
+<tspan x="12" y="324">     i/!|x1i|||11%w##Hw1/;!!^:'',:;***|1%w$&amp;##&amp;w%%11$H%1%$mmm1!;</tspan>
+<tspan x="12" y="336">  #i,^!^*1%i///t1%w%l!;;;^:,,'...,;!!*/lw#N##Hw%%%%%%mNl*;!*i%$%</tspan>
+<tspan x="12" y="348">H%^::,:!!|%1|||/*!;;!^,,::,''''',,,:!!*/|%###mwwwww%%w&amp;l^'',:|i%</tspan>
+<tspan x="12" y="360">!,'.',:!**i%1i*!;:::^;!/li|*!;;;::,,,:!*/|i$#$w$$$$ww$$/,.',,!i1</tspan>
+<tspan x="12" y="372">;','',:!|!/1%11/!!|111%wwwwwi;:,,'''',^!*||l1mmmm$mm&amp;&amp;x^..:;!/1%</tspan>
+<tspan x="12" y="384">:^';^;;^!**i111%ii%mmHH%%&amp;H##$|!:'...',^^!/lliwH#####w!,''!!/1%%</tspan>
+<tspan x="12" y="396">.,;;l*;!!**|1%1%1xlwH#H11%wm&amp;m%l*^,'...',:^!/ll1$NNN&amp;|:'',;!*x11</tspan>
+<tspan x="12" y="408">.';!!il!!*!!l1%k%1i1HH#%1111%w$$x|!:,''...':^!/ii%#Ht;'',:!!!/ix</tspan>
+<tspan x="12" y="420">':^!!!il!*!!/i%%$%11wm#$1t|///|%&amp;1i*;::,''.',:;!|i1%!,,,:!*!^:;i</tspan>
+<tspan x="12" y="432">:;;;;!*ij/!*/l%ww$m%11%&amp;%/!!***|&amp;#w1l/!;:::,:::,:!|1$i:^!**^:,:/</tspan>
+<tspan x="12" y="444">**//!!*l1l***/i$wwm#H%%$1*/*****1N#$%1il|/*!!!;:'':!l%wi/*!:,:!:</tspan>
+<tspan x="12" y="456">%l/1x/|1w|/|**/1m$$&amp;#$%l1/!!**!*|&amp;m#&amp;ww%1xl/*;:,''.',^l$m1**/i|i</tspan>
+<tspan x="12" y="468">*%1|xx|%&amp;l11l/!|%$w%$#m^11x|***!*%1%##mw%1t|/!;;;;!;:''^t&amp;&amp;%ww%%</tspan>
+<tspan x="12" y="480">',!tixliHt1%1i*/l1w$%%$lx11%%11|!!*^!%#Hmw11l/**/|||/!:,'!1HH&amp;&amp;w</tspan>
+<tspan x="12" y="492">,,,:*ix:|1x%1j/;!!i$$%lt11111%wwhj|^:,:lw#H$1jllii111i|*^,!1w$1;</tspan>
+<tspan x="12" y="504">*^::^!i|:/*11i*,',*ww:!lx1111%11111xxii11w1&amp;#&amp;mmmm$$m$w1t/*ix1$|</tspan>
+<tspan x="12" y="516">j/;^^!lm!^|/|*/,'',i^!*!lj11ixiii111%%$m&amp;m*###mt1%$$H#H&amp;$%1ti%#%</tspan>
+</text>
+<text x="405" y="30" fill="#24292f" xml:space="preserve">
+<tspan x="405" y="30">william@alexandre -</tspan><tspan>——————————————————————————————————————-—-</tspan>
+<tspan x="405" y="50" class="cc">. </tspan><tspan class="key">OS</tspan><tspan>:</tspan><tspan class="cc"> ................................ </tspan><tspan class="value">Windows, Linux, macOS</tspan>
+<tspan x="405" y="70" class="cc">. </tspan><tspan class="key">Role</tspan><tspan>:</tspan><tspan class="cc"> ................ </tspan><tspan class="value">Software Developer | Game Developer</tspan>
+<tspan x="405" y="90" class="cc">. </tspan><tspan class="key">Host</tspan><tspan>:</tspan><tspan class="cc"> .................................... </tspan><tspan class="value">Eteryun Studios</tspan>
+<tspan x="405" y="110" class="cc">. </tspan><tspan class="key">Focus</tspan><tspan>:</tspan><tspan class="cc"> ................ </tspan><tspan class="value">Game Development, Systems, Backend</tspan>
+<tspan x="405" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan><tspan>:</tspan><tspan class="cc"> .............................. </tspan><tspan class="value">VS Code, IntelliJ IDEA</tspan>
+<tspan x="405" y="150" class="cc">. </tspan>
+<tspan x="405" y="170" class="cc">. </tspan><tspan class="key">Languages.Programming</tspan><tspan>:</tspan><tspan class="cc"> ........ </tspan><tspan class="value">C#, C++, Java, Python, AS3</tspan>
+<tspan x="405" y="190" class="cc">. </tspan><tspan class="key">Languages.Database</tspan><tspan>:</tspan><tspan class="cc"> ........... </tspan><tspan class="value">MySQL, MariaDB, PostgreSQL</tspan>
+<tspan x="405" y="210" class="cc">. </tspan><tspan class="key">Languages.Real</tspan><tspan>:</tspan><tspan class="cc"> ................... </tspan><tspan class="value">Portuguese, English B2</tspan>
+<tspan x="405" y="230" class="cc">. </tspan>
+<tspan x="405" y="250" class="cc">. </tspan><tspan class="key">Projects.Main</tspan><tspan>:</tspan><tspan class="cc"> ....................... </tspan><tspan class="value">Eteryun: Dawnbreath</tspan>
+<tspan x="405" y="270" class="cc">. </tspan><tspan class="key">Projects.Game</tspan><tspan>:</tspan><tspan class="cc"> ..................... </tspan><tspan class="value">Kyōran: Shadow Rising</tspan>
+<tspan x="405" y="310">- Contact -</tspan><tspan>——————————————————————————————————————————————-—-</tspan>
+<tspan x="405" y="330" class="cc">. </tspan><tspan class="key">Email</tspan><tspan>:</tspan><tspan class="cc"> ............................ </tspan><tspan class="value">william@eteryun.com.br</tspan>
+<tspan x="405" y="350" class="cc">. </tspan><tspan class="key">Discord</tspan><tspan>:</tspan><tspan class="cc"> ....................................... </tspan><tspan class="value">NotFrozty</tspan>
+<tspan x="405" y="370" class="cc">. </tspan><tspan class="key">Instagram</tspan><tspan>:</tspan><tspan class="cc"> .............................. </tspan><tspan class="value">@iamwillofficial</tspan>
+<tspan x="405" y="390" class="cc">. </tspan><tspan class="key">X</tspan><tspan>:</tspan><tspan class="cc"> ........................................... </tspan><tspan class="value">@iamwill_of</tspan>
+<tspan x="405" y="430">- GitHub Stats -</tspan><tspan>—————————————————————————————————————————-—-</tspan>
+<tspan x="405" y="450" class="cc">. </tspan><tspan class="key">Repos</tspan><tspan>:</tspan><tspan class="cc"> ..... </tspan><tspan class="value">1</tspan><tspan> {</tspan><tspan class="key">Contributed</tspan><tspan>: </tspan><tspan class="value">—</tspan><tspan>}</tspan><tspan> | </tspan><tspan class="cc"></tspan><tspan class="key">Stars</tspan><tspan>:</tspan><tspan class="cc"> ............... </tspan><tspan class="value">0</tspan>
+<tspan x="405" y="470" class="cc">. </tspan><tspan class="key">Commits</tspan><tspan>:</tspan><tspan class="cc"> .................... </tspan><tspan class="value">—</tspan><tspan> | </tspan><tspan class="cc"></tspan><tspan class="key">Followers</tspan><tspan>:</tspan><tspan class="cc"> ........... </tspan><tspan class="value">—</tspan>
+<tspan x="405" y="490" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan><tspan>:</tspan><tspan class="cc"> .................. </tspan><tspan class="value">—</tspan><tspan> ( </tspan><tspan class="addColor">—++</tspan><tspan>, </tspan><tspan class="delColor">—--</tspan><tspan> )</tspan>
+</text>
+</svg>
